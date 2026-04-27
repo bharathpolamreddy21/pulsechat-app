@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-pulsechat-deployment
+  namespace: pulsechatns
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: pulsechat-backend
+  template:
+    metadata:
+        labels:
+          app: pulsechat-backend
+    spec:
+      containers:
+        - name: golang-backend-app
+          image: backendpulsechat:v2
+          imagePullPolicy: IfNotPresent
+      
+          ports:
+            - containerPort: 8080
+

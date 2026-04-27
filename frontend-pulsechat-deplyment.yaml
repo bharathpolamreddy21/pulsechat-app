@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-pulsechat-deployment
+  namespace: pulsechatns
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: pulsechat-frontend
+  template:
+    metadata:
+      labels:
+        app: pulsechat-frontend
+    spec:
+      containers:
+        - name: pulsechat-frontend-app
+          image: frontendpulsechat:v4
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 5173
